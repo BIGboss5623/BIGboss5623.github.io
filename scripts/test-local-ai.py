@@ -57,15 +57,15 @@ def main():
             for width in (1440, 390):
                 page.set_viewport_size({'width': width, 'height': 1000})
                 assert page.goto(base + '/').status == 200
-                expect(page.locator('.site-card')).to_have_count(14)
+                expect(page.locator('.site-card')).to_have_count(17)
                 page.locator('#siteSearch').fill('DeepSeek')
                 expect(page.locator('.site-card:visible')).to_have_count(1)
                 expect(page.locator('.site-card:visible')).to_contain_text('本地 AI 与远程控制')
                 page.locator('#siteSearch').press('Escape')
                 page.locator('[data-filter="tools"]').click()
-                expect(page.locator('.site-card:visible')).to_have_count(6)
+                expect(page.locator('.site-card:visible')).to_have_count(8)
                 page.locator('[data-filter="all"]').click()
-                expect(page.locator('.site-card:visible')).to_have_count(14)
+                expect(page.locator('.site-card:visible')).to_have_count(17)
                 assert page.evaluate("getComputedStyle(document.documentElement).colorScheme") == 'light'
                 assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 2')
                 if args.screenshots:

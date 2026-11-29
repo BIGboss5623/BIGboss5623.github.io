@@ -112,6 +112,15 @@ def prune_superseded(versions):
 
 
 def main():
+    # The widget loads its own stylesheet, including on pages with strict CSP.
+    widget_css = ROOT / "assets/js/site-tools.css"
+    widget_js = ROOT / "assets/js/site-tools.js"
+    if widget_css.is_file():
+        digest = hashlib.sha256(widget_css.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12]
+        old = widget_js.read_text(encoding="utf-8")
+        new = re.sub(r"(/assets/js/site-tools\.css\?v=)[0-9a-f]{12}", lambda m: m[1] + digest, old)
+        if new != old:
+            widget_js.write_bytes(new.encode("utf-8"))
     versions = fingerprint_assets()
     update_page_references(versions)
     prune_superseded(versions)

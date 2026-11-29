@@ -133,7 +133,8 @@ def main():
             expect(page.locator('#planOutput')).to_contain_text('成员类别')
             for width in [390, 768]:
                 page.set_viewport_size({'width': width, 'height': 844})
-                page.goto(base + '/credentials/#item-aws-pro')
+                # Each viewport checks an initial deep link in a fresh document.
+                page.goto(base + '/credentials/?qa_width=' + str(width) + '#item-aws-pro')
                 expect(page.locator('#item-aws-pro')).to_have_attribute('open', '', timeout=20000)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
                 page.locator('#country').select_option('日本')
@@ -156,7 +157,7 @@ def main():
                 page.locator('#retry').click()
                 expect(page.locator('.record')).to_have_count(34)
             page.goto(base + '/')
-            expect(page.locator('.site-card')).to_have_count(13)
+            expect(page.locator('.site-card')).to_have_count(17)
             expect(page.locator('.site-card a[href="/credentials/"]')).to_be_visible()
             assert not errors, errors
             context.close()
