@@ -18,5 +18,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
  await test('https://hzct.zgland.com/','/company-home');
  await test('https://hzyx.zgland.com/','/hzyx/');
  await test('https://hzyx.zgland.com/api/domains','NEXT');
+ for(const host of ['hzyx','network','credentials','games']){
+  await test('https://'+host+'.zgland.com/assets/subsite-polish.css','NEXT');
+  await test('https://'+host+'.zgland.com/assets/portal.1196b74d258c.css','NEXT');
+ }
+ await test('https://network.zgland.com/network.css','/network/network.css');
  console.log('PASS SEO multi-host static asset routing, public key and private API exclusions');
 })().catch(e=>{console.error(e);process.exitCode=1});

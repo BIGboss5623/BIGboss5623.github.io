@@ -11,7 +11,7 @@ ASSETS = (
     "assets/subpages.css", "network/network.js", "proxy/game.js",
     "hzyx/site.js", "history-cycle/app.js", "history-cycle/usability.css",
     "assets/js/site.js", "assets/css/usability.css", "assets/portal.js",
-    "assets/portal.css", "quant-console/console.js", "games/rich4/rich4.css",
+    "assets/portal.css", "assets/subsite-polish.css", "quant-console/console.js", "games/rich4/rich4.css",
     "games/rich4/rich4.js", "assets/domain-expiry.css",
     "assets/domain-expiry.js", "credentials/style.css", "credentials/app.js",
     "local-ai/guide.css", "local-ai/guide.js",
@@ -20,6 +20,8 @@ PAGE_DIRS = (
     "fund", "fund/workbench", "proxy", "network", "hzyx",
     "history-cycle", "domain-console", "quant-console", "games",
     "games/rich4", "credentials", "local-ai", "site-stats", "site-blueprint",
+    "guides", "guides/remote-ssh", "guides/website-publishing",
+    "guides/cloudflare-search-crawling", "tools/robots-checker",
 )
 FINGERPRINT = r"\.[0-9a-f]{12}(?=\.[^.]+$)"
 

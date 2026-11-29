@@ -15,9 +15,10 @@
 <script src="/guides/share.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Windows 远程 SSH 连不上？按网络、端口、身份三层排查","description":"Windows Remote-SSH 无法连接的排查顺序：ZeroTier/Tailscale 网络可达性、22端口、防火墙、SSH服务、主机指纹与公钥认证。含可复制的只读检查命令。","url":"https://zgland.com/guides/remote-ssh/","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"zh-CN","author":{"@type":"Organization","name":"ZGLAND","url":"https://zgland.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZGLAND","item":"https://zgland.com/"},{"@type":"ListItem","position":2,"name":"Windows 远程 SSH 连不上？按网络、端口、身份三层排查","item":"https://zgland.com/guides/remote-ssh/"}]}</script>
+<link rel="stylesheet" href="/assets/subsite-polish.72b2d64bd698.css">
 </head>
-<body>
-<header class="top"><div class="wrap"><a href="/" class="brand">ZGLAND / 实用研究</a><nav class="nav" aria-label="网站导航"><a href="/">全部网站</a><a href="/local-ai/">本地 AI</a><a href="/site-blueprint/">建站资料</a></nav></div></header>
+<body class="zg-refined zg-guide">
+<header class="top"><div class="wrap"><a href="https://zgland.com/" class="brand">ZGLAND / 实用研究</a><nav class="nav" aria-label="网站导航"><a href="https://zgland.com/">全部网站</a><a href="https://zgland.com/local-ai/">本地 AI</a><a href="https://zgland.com/site-blueprint/">建站资料</a></nav></div></header>
 <main class="wrap" id="main">
 <section class="hero"><p class="eyebrow">ZGLAND · 经验与操作指南</p><h1>Windows 远程 SSH 连不上？按网络、端口、身份三层排查</h1><p class="intro">不用先重装 VS Code，也不用直接关闭防火墙。先确认是哪一层断开，避免把 IP 变化、服务未启动和密钥认证失败混为一谈。</p><p class="date">首次发布：2026 年 11 月 25 日 · 结合实际部署经验持续核验</p></section>
 <article class="content">
@@ -49,11 +50,11 @@ $env:USERPROFILE</code></pre>
 <ol><li>普通终端先用相同地址、用户名和密钥连接成功。</li><li>在本机 SSH config 为目标主机设置简洁的 Host 别名和正确的 HostName。</li><li>在 VS Code 中选择 <strong>Remote-SSH: Connect to Host</strong>。</li><li>如连接失败，仅查看 Remote-SSH 输出面板中本次失败步骤，并与终端的 SSH 日志对照。</li></ol>
 <p>如果公网域名访问异常但私有网络仍连通，还要把 HTTP 站点、反向代理、Cloudflare Tunnel 与 SSH 四者分开检查；它们不是同一个服务。</p>
 <div class="note">这份清单用于定位已授权设备的连接问题，不提供绕过账号认证、禁用安全防护或未经授权访问他人设备的方法。</div>
-<div class="refs"><strong>延伸阅读与官方文档：</strong><p><a href="/local-ai/">ZGLAND 本地 AI 部署与远程控制完整指南</a><a href="/network/">网络工具与官方下载入口</a><a href="https://code.visualstudio.com/docs/remote/ssh">VS Code Remote-SSH 文档</a><a href="https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview">微软 OpenSSH 文档</a><a href="https://tailscale.com/kb/">Tailscale 文档</a><a href="https://docs.zerotier.com/">ZeroTier 文档</a></p></div>
+<div class="refs"><strong>延伸阅读与官方文档：</strong><p><a href="https://zgland.com/local-ai/">ZGLAND 本地 AI 部署与远程控制完整指南</a><a href="https://zgland.com/network/">网络工具与官方下载入口</a><a href="https://code.visualstudio.com/docs/remote/ssh">VS Code Remote-SSH 文档</a><a href="https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview">微软 OpenSSH 文档</a><a href="https://tailscale.com/kb/">Tailscale 文档</a><a href="https://docs.zerotier.com/">ZeroTier 文档</a></p></div>
 
 <div class="share"><button type="button" data-copy-url>复制本页链接</button><span class="small">欢迎分享给需要解决同类问题的读者；引用时请保留页面来源。</span></div>
-<p class="small"><a href="/guides/">查看全部 ZGLAND 技术指南与免费工具</a></p></article>
+<p class="small"><a href="https://zgland.com/guides/">查看全部 ZGLAND 技术指南与免费工具</a></p></article>
 </main>
-<footer class="footer"><div class="wrap"><span>© ZGLAND · 原创实用指南</span><span><a href="/">返回总导航</a> · <a href="/privacy.html">网站隐私说明</a></span></div></footer>
+<footer class="footer"><div class="wrap"><span>© ZGLAND · 原创实用指南</span><span><a href="https://zgland.com/">返回总导航</a> · <a href="https://zgland.com/privacy.html">网站隐私说明</a></span></div></footer>
 </body>
 </html>

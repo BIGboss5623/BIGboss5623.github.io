@@ -37,9 +37,13 @@ const pages = process.env.QA_PAGES ? JSON.parse(process.env.QA_PAGES) : ['/', '/
       const response = await page.goto(url,{waitUntil:'load',timeout:30000});
       await page.waitForTimeout(300);
       const details = await page.evaluate(() => ({title:document.title,overflow:document.documentElement.scrollWidth>innerWidth+2,nav:document.querySelectorAll('.zg-tools').length,brokenImages:[...document.images].filter(i=>i.getAttribute('src') && i.complete && !i.naturalWidth).map(i=>i.getAttribute('src')),resources:performance.getEntriesByType('resource').length,bytes:performance.getEntriesByType('resource').reduce((s,r)=>s+r.transferSize,0),links:[...document.querySelectorAll('a[href]')].map(a=>({text:a.textContent.trim().slice(0,40),href:a.href}))}));
+      const screenshotDir = process.env.QA_SCREENSHOT_DIR;
+      const screenshotName = new URL(url).pathname.replace(/[^a-z0-9]+/gi,'-') || 'home';
+      if(screenshotDir){fs.mkdirSync(screenshotDir,{recursive:true});await page.screenshot({path:require('node:path').join(screenshotDir,screenshotName+'-mobile.png')});}
       if(details.nav){await page.locator('.zg-tools summary').click();details.visibleNavLinks=await page.locator('.zg-tools a:visible').count();await page.keyboard.press('Escape');}
       await page.setViewportSize({width:1366,height:900});
       details.desktopOverflow = await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+      if(screenshotDir)await page.screenshot({path:require('node:path').join(screenshotDir,screenshotName+'-desktop.png')});
       results.push({url,status:response.status(),ms:Date.now()-start,...details,errors,failed,expectedLocalFunctions,telemetryWarnings,analyticsRequests});
     } catch (e) { results.push({url,error:e.message,errors,failed}); }
     await page.close();

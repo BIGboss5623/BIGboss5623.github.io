@@ -51,7 +51,7 @@ export async function onRequest(context) {
   }
   const directory = mappedDirectory(hostname);
 
-  if (!directory || url.pathname === "/api" || url.pathname.startsWith("/api/")) {
+  if (!directory || url.pathname === "/api" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/assets/")) {
     return context.next();
   }
 
