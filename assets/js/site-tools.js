@@ -14,6 +14,13 @@
   const base = 'https://zgland.com';
   const links = [['网站访问统计','/site-stats/','PV UV 流量 趋势 访问'],['建站思路与恢复蓝图','/site-blueprint/','AI 重建 备份 架构 思路'],['ZGLAND 全站导航','/','所有 网站 首页 主页'],['杭州创投企业官网','https://hzct.zgland.com/','影视 企业 创投 hzct 作品'],['量化操作中心','/quant-console/','Python 云端 工作台 更新 备份'],['本地资料库','https://files.zgland.com/','文件 文献 PDF Word 数据 资料库'],['量化研究台','/fund/','基金 股票 策略 回测'],['浏览器回测','/fund/workbench/','CSV 导入 导出 均线'],['历史周期研究','/history-cycle/','国家 历史 经济 年代'],['网络工具','/network/','ZeroTier VPN 组网 远程桌面 RDP'],['软件下载','/proxy/','Clash VPN 代理 客户端'],['钰玺医药','/hzyx/','企业 医药 公司'],['飞天山农庄','https://feitianshan.zgland.com/','旅游 民宿 住宿 郴州'],['域名控制台','/domain-console/','Cloudflare DNS 管理 子域名'],['联系反馈','/contact.html','邮箱 留言 联系']];
   // External CSS also works on pages with a self-only style policy.
+  links.push(
+    ['实用指南', '/guides/', '教程 技术 文档 排查 部署'],
+    ['本地 AI', '/local-ai/', 'DeepSeek Ollama Aider 部署'],
+    ['证书互认与职业规划', '/credentials/', '资格 认证 执业 职称'],
+    ['游戏中心', '/games/', '小游戏 2048 下载'],
+    ['统一管理中心', '/admin/', '站点 运维 登录 管理']
+  );
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = '/assets/js/site-tools.css?v=fa3690c2c218';
