@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_checked": "2026-12-02T01:27:01+08:00",
+  "last_checked": "2026-12-03T06:46:55+08:00",
   "collection_errors": [],
   "events": [
     {
@@ -872,5 +872,5 @@
       "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
     }
   ],
-  "last_attempted": "2026-12-02T01:27:01+08:00"
+  "last_attempted": "2026-12-03T06:46:55+08:00"
 }
