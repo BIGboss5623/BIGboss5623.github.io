@@ -1,8 +1,47 @@
 {
   "schema_version": 1,
-  "last_checked": "2026-12-04T10:01:27+08:00",
+  "last_checked": "2026-12-04T21:54:26+08:00",
   "collection_errors": [],
   "events": [
+    {
+      "id": "480696127da0bc2f",
+      "title": "*ST清越强制退市，不进入退市整理期，下周摘牌",
+      "published_at": "2026-12-04 20:48:24",
+      "recorded_at": "2026-12-04T21:54:26+08:00",
+      "symbols": [],
+      "source": "大河财立方",
+      "url": "https://finance.eastmoney.com/a/202612043947966584.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
+    {
+      "id": "e6bd92e556aeb45b",
+      "title": "688496，强制退市！不进入退市整理期",
+      "published_at": "2026-12-04 20:36:00",
+      "recorded_at": "2026-12-04T21:54:26+08:00",
+      "symbols": [],
+      "source": "证券时报网",
+      "url": "https://finance.eastmoney.com/a/202612043947929148.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
+    {
+      "id": "a50991fa1a383a02",
+      "title": "688496，退市！",
+      "published_at": "2026-12-04 20:17:02",
+      "recorded_at": "2026-12-04T21:54:26+08:00",
+      "symbols": [],
+      "source": "中国基金报",
+      "url": "https://finance.eastmoney.com/a/202612043947891942.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
     {
       "id": "6952f331ecdc1565",
       "title": "九阳股份跌停",
@@ -872,5 +911,5 @@
       "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
     }
   ],
-  "last_attempted": "2026-12-04T10:01:27+08:00"
+  "last_attempted": "2026-12-04T21:54:26+08:00"
 }
