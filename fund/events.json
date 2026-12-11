@@ -1,8 +1,21 @@
 {
   "schema_version": 1,
-  "last_checked": "2026-12-10T23:25:36+08:00",
+  "last_checked": "2026-12-12T00:27:38+08:00",
   "collection_errors": [],
   "events": [
+    {
+      "id": "fb14a511c036f5bd",
+      "title": "今年50余只港股退市",
+      "published_at": "2026-12-08 19:34:39",
+      "recorded_at": "2026-12-12T00:27:38+08:00",
+      "symbols": [],
+      "source": "财联社",
+      "url": "https://finance.eastmoney.com/a/202612083950243226.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
     {
       "id": "480696127da0bc2f",
       "title": "*ST清越强制退市，不进入退市整理期，下周摘牌",
@@ -924,5 +937,5 @@
       "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
     }
   ],
-  "last_attempted": "2026-12-10T23:25:36+08:00"
+  "last_attempted": "2026-12-12T00:27:38+08:00"
 }
