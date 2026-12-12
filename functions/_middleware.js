@@ -1,3 +1,5 @@
+import {observe} from '../operations/security-events.js';
+
 const ROOT_DOMAIN = "zgland.com";
 const ROOT_SITE_HOSTS = new Set([ROOT_DOMAIN, `www.${ROOT_DOMAIN}`, `hzct.${ROOT_DOMAIN}`]);
 
@@ -8,7 +10,7 @@ function mappedDirectory(hostname) {
   return prefix;
 }
 
-export async function onRequest(context) {
+async function routeRequest(context) {
   const url = new URL(context.request.url);
   const hostname = url.hostname.toLowerCase();
   // The live dashboard is served by the existing authenticated local service.
@@ -61,4 +63,9 @@ export async function onRequest(context) {
   }
 
   return context.env.ASSETS.fetch(new Request(url, context.request));
+}
+
+export async function onRequest(context) {
+  const response=await routeRequest(context);
+  try{return observe(context,response);}catch{return response;}
 }

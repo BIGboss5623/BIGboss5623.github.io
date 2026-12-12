@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+(async()=>{
+ const {classify,observe}=await import(pathToFileURL(path.resolve(__dirname,'../operations/security-events.js')).href);
+ const req=(p,method='GET')=>new Request('https://zgland.com'+p,{method});
+ assert.equal(classify(req('/about'),200),null);
+ assert.equal(classify(req('/missing'),404),null);
+ assert.equal(classify(req('/.env'),404),'sensitive_probe');
+ assert.equal(classify(req('/wp-login.php'),404),'sensitive_probe');
+ assert.equal(classify(req('/api/domains','POST'),401),'auth_rejected');
+ assert.equal(classify(req('/api/domains','POST'),200),null);
+ assert.equal(classify(req('/api/visit'),429),'rate_limited');
+ assert.equal(classify(new Request('https://unrelated.example/.env'),404),null);
+ let pending=[],sent=[];
+ global.fetch=async(url,init)=>{sent.push([url,JSON.parse(init.body)]);return new Response(null,{status:200});};
+ const env={CLOUDFLARE_API_TOKEN:'test-only',DOMAIN_CONSOLE_PASSWORD:'test-only'};
+ const response=new Response(null,{status:404});
+ assert.equal(observe({request:req('/.env?private=value'),env,waitUntil:p=>pending.push(p)},response),response);
+ await Promise.all(pending);
+ assert.equal(sent.length,1);
+ assert(sent[0][0].endsWith('/security-event'));
+ assert.deepEqual(sent[0][1],{host:'zgland.com',category:'sensitive_probe'});
+ console.log('PASS conservative detection, signed route, no private path or query payload');
+})().catch(e=>{console.error(e);process.exitCode=1;});

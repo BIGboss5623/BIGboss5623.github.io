@@ -28,6 +28,10 @@ HOSTS = {'zgland.com','www.zgland.com','hzct.zgland.com','feitianshan.zgland.com
          'credentials.zgland.com','local-ai.zgland.com','games.zgland.com','domain-console.zgland.com'}
 
 
+SECURITY_CATEGORIES = frozenset({'sensitive_probe','suspicious_request','malformed_request','auth_rejected','rate_limited'})
+SECURITY_HOSTS = HOSTS | {'admin.zgland.com'}
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *_):
         return None
@@ -81,6 +85,7 @@ class Operations:
             CREATE TABLE IF NOT EXISTS visitors(day TEXT,host TEXT,visitor TEXT,hits INTEGER,last REAL,PRIMARY KEY(day,host,visitor));
             CREATE TABLE IF NOT EXISTS recent(day TEXT,host TEXT,visitor TEXT,path TEXT,last REAL,PRIMARY KEY(day,host,visitor,path));
             CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS security_daily(day TEXT NOT NULL,host TEXT NOT NULL,category TEXT NOT NULL,events INTEGER NOT NULL,PRIMARY KEY(day,host,category));
             ''')
             db.execute('INSERT OR IGNORE INTO meta VALUES(?,?)',('tracking_started',datetime.now(TZ).isoformat()))
 
@@ -137,6 +142,28 @@ class Operations:
             db.execute('INSERT OR REPLACE INTO recent VALUES(?,?,?,?,?)', (day,host,visitor,path,now))
         return True
 
+    def security_event(self, data):
+        host, category = data.get('host'), data.get('category')
+        if not isinstance(host,str) or not isinstance(category,str) or host not in SECURITY_HOSTS or category not in SECURITY_CATEGORIES:
+            return False
+        day = datetime.now(TZ).date().isoformat()
+        with self.security.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            db.execute('INSERT INTO security_daily VALUES(?,?,?,1) ON CONFLICT(day,host,category) DO UPDATE SET events=events+1',(day,host,category))
+            n = db.execute("SELECT COALESCE(SUM(events),0) FROM security_daily WHERE day=? AND category IN ('sensitive_probe','suspicious_request','malformed_request','auth_rejected')",(day,)).fetchone()[0]
+            if n >= 50:
+                self.security.queue(db,'security-daily:'+day,'[Website security] Suspicious requests threshold: '+day,
+                    'At least 50 suspicious requests or authentication rejections recorded by Pages today (UTC+8). This is not proof of intrusion. Review https://zgland.com/site-stats/ and the CDN security dashboard.')
+        self.summary_cache = (0,None)
+        return True
+
+    def security_summary(self, db, today, start):
+        days = dict(db.execute('SELECT day,SUM(events) FROM security_daily WHERE day>=? GROUP BY day',(start,)))
+        categories = [{'category':c,'events':n} for c,n in db.execute('SELECT category,SUM(events) FROM security_daily WHERE day>=? GROUP BY category ORDER BY SUM(events) DESC',(start,))]
+        hosts = [{'host':h,'events':n} for h,n in db.execute('SELECT host,SUM(events) FROM security_daily WHERE day>=? GROUP BY host ORDER BY SUM(events) DESC',(start,))]
+        first = db.execute('SELECT MIN(day) FROM security_daily').fetchone()[0]
+        return {'today':days.get(today.isoformat(),0),'total_30d':sum(days.values()),'daily':[{'day':(today-timedelta(days=i)).isoformat(),'events':days.get((today-timedelta(days=i)).isoformat(),0)} for i in range(29,-1,-1)],'categories':categories,'hosts':hosts,'first_event_day':first,'scope':'pages-observed','includes_cdn_waf':False,'includes_independent_origins':False}
+
     def stats(self):
         now = time.time()
         if self.summary_cache[0] > now-60:
@@ -150,10 +177,11 @@ class Operations:
                      for h,p in db.execute('SELECT host,SUM(pv) FROM hits WHERE day>=? GROUP BY host ORDER BY SUM(pv) DESC',(start,))]
             pages = [{'host':h,'path':p,'pv':n} for h,p,n in db.execute('SELECT host,path,SUM(pv) FROM hits WHERE day>=? GROUP BY host,path ORDER BY SUM(pv) DESC LIMIT 20',(start,))]
             first = db.execute('SELECT MIN(day) FROM hits').fetchone()[0]
+            security = self.security_summary(db,today,start)
         daily = [{'day':(today-timedelta(days=i)).isoformat(),'pv':visits.get((today-timedelta(days=i)).isoformat(),0),
                   'visitors':visitors.get((today-timedelta(days=i)).isoformat(),0)} for i in range(29,-1,-1)]
         result = {'ok':True,'time_zone':'UTC+08:00','updated_at':datetime.now(TZ).isoformat(),'first_recorded_day':first,
-                  'today':daily[-1],'daily':daily,'hosts':hosts,'pages':pages,'automations_enabled':True,
+                  'today':daily[-1],'daily':daily,'hosts':hosts,'pages':pages,'security':security,'automations_enabled':True,
                   'method':'浏览器页面浏览计数；不使用Cookie；UV为每日IP与浏览器标识的加盐摘要估算，跨日相加为人次。尊重DNT/GPC，排除常见机器人，不能代表精确人数。',
                   'change_rule':'完整自然日PV较前一天变化至少30%且至少20次，每天最多一封。原始IP不落统计库。'}
         self.summary_cache = (now,result)
@@ -193,6 +221,7 @@ class Operations:
                 '域名：zgland.com（各子域名共用此注册期限）\n到期日：%s\n剩余：%d天\n来源：%s\n规则：每月一封，到期前30天及逾期每天一封。\n续费入口：https://dc.console.aliyun.com/next/index#/domain-list/all'%(expiry,days,source))
             cutoff = (today-timedelta(days=90)).isoformat()
             db.execute('DELETE FROM hits WHERE day<?',(cutoff,))
+            db.execute('DELETE FROM security_daily WHERE day<?',(cutoff,))
             db.execute('DELETE FROM visitors WHERE day<?',(cutoff,))
             db.execute('DELETE FROM recent WHERE day<?',((today-timedelta(days=1)).isoformat(),))
             db.execute('DELETE FROM mail WHERE sent IS NOT NULL AND sent<?',(time.time()-90*86400,))
@@ -260,6 +289,9 @@ class Operations:
             data = json.loads(raw)
             if route == '/site-ops/hit':
                 reply({'ok':True,'counted':self.hit(data)})
+            elif route == '/site-ops/security-event':
+                counted=self.security_event(data)
+                reply({'ok':counted},200 if counted else 400)
             elif route == '/site-ops/verify':
                 service = data.get('service','')
                 password = data.get('password','')

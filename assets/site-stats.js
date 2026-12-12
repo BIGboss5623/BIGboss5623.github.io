@@ -17,6 +17,24 @@
     parent.append(tr);
   }
 
+  function renderSecurity(data) {
+    const s=data.security, labels={sensitive_probe:'敏感路径探测',suspicious_request:'疑似异常请求',malformed_request:'异常编码请求',auth_rejected:'认证拒绝',rate_limited:'限流响应'};
+    byId('securityToday').textContent='—';
+    byId('securityMonth').textContent='—';
+    for(const id of ['securityCategories','securityHosts','securityDaily'])byId(id).replaceChildren();
+    if(!s||!Array.isArray(s.daily)||!Array.isArray(s.categories)||!Array.isArray(s.hosts)){
+      byId('securityStatus').textContent='安全统计后端尚未启用或数据暂不可用。';return;
+    }
+    byId('securityToday').textContent=format(s.today);
+    byId('securityMonth').textContent=format(s.total_30d);
+    byId('securityStatus').textContent=s.first_event_day?'首次收到事件：'+s.first_event_day:'尚未收到安全事件；不代表没有攻击。';
+    for(const c of s.categories)row(byId('securityCategories'),[labels[c.category]||'其他',format(c.events)]);
+    for(const h of s.hosts)row(byId('securityHosts'),[h.host,format(h.events)]);
+    for(const d of s.daily)row(byId('securityDaily'),[d.day,format(d.events)]);
+    if(!s.categories.length)row(byId('securityCategories'),['暂无记录','—']);
+    if(!s.hosts.length)row(byId('securityHosts'),['暂无记录','—']);
+  }
+
   function render(data) {
     const daily = byId('dailyRows');
     const hosts = byId('hostRows');
@@ -40,6 +58,7 @@
     if (!data.pages.length) row(pages, ['暂无访问记录', '—']);
     for (const host of data.hosts) row(hosts, [host.host, format(host.pv)]);
     for (const page of data.pages) row(pages, [page.host + page.path, format(page.pv)]);
+    renderSecurity(data);
     byId('statsBreakdown').hidden = false;
     byId('dailyPanel').hidden = !data.daily.length;
   }
