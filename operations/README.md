@@ -15,3 +15,5 @@
 公开可独立使用的建站恢复规范见 `/site-blueprint/blueprint.md` 与 `routes.json`。部署与恢复先备份控制文件和代码，不覆盖行情、持仓或认证配置。
 
 外部安全事件：Pages 中间件观察有限类别并经已有签名通道上报至统计源站，独立于 PV/UV。只保存日期、允许的站点、固定分类和次数，90天保留；不保存原始路径、查询参数或 IP。每日50次疑似请求/认证拒绝最多排队一封提醒。CDN/WAF 预拦截及独立源站未接入，零记录不等于零攻击。部署需先升级统计后端，再发布 Pages。
+
+Cloudflare 边缘动作：/api/edge-security-stats 使用固定只读 GraphQL 聚合查询（httpRequestsAdaptiveGroups），优先使用专用 Zone Analytics Read 环境变量 CLOUDFLARE_ANALYTICS_TOKEN，未设置时尝试现有服务端 API 凭证；不修改 WAF 或授权。仅 block/challenge/js_challenge/managed_challenge，可能采样，固定缓存10分钟；失败显示不可用。与 Pages 事件不相加，不代表全部 DDoS。

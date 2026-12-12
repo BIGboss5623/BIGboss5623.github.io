@@ -35,6 +35,28 @@
     if(!s.hosts.length)row(byId('securityHosts'),['暂无记录','—']);
   }
 
+  async function loadEdgeSecurity() {
+    const st=byId('edgeSecurityStatus');
+    try{
+      const response=await fetch('/api/edge-security-stats',{signal:AbortSignal.timeout(10000)});
+      if(!response.ok)throw Error();
+      const d=await response.json();
+      if(!d.ok){
+        for(const id of ['edgeToday','edgeMonth','edgeBlocked','edgeChallenged'])byId(id).textContent='—';
+        st.textContent='Cloudflare 安全统计暂未接通或当前权限不支持；不代表零攻击。';return;
+      }
+      if(!d.today||!d.month||!['total','blocked','challenged'].every(k=>Number.isSafeInteger(d.today[k])&&Number.isSafeInteger(d.month[k])))throw Error();
+      byId('edgeToday').textContent=format(d.today.total);
+      byId('edgeMonth').textContent=format(d.month.total);
+      byId('edgeBlocked').textContent=format(d.month.blocked);
+      byId('edgeChallenged').textContent=format(d.month.challenged);
+      st.textContent='Cloudflare 估算数据 · '+new Date(d.updated_at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})+'（UTC+8）';
+    }catch{
+      for(const id of ['edgeToday','edgeMonth','edgeBlocked','edgeChallenged'])byId(id).textContent='—';
+      st.textContent='Cloudflare 安全统计暂不可用；不代表零攻击。';
+    }
+  }
+
   function render(data) {
     const daily = byId('dailyRows');
     const hosts = byId('hostRows');
@@ -76,6 +98,7 @@
         throw new Error('统计数据格式有误');
       }
       render(data);
+      void loadEdgeSecurity();
       const time = new Date(data.updated_at).toLocaleString('zh-CN', {timeZone: 'Asia/Shanghai', hour12: false});
       lastUpdated = `${time}（UTC+8）`;
       status.textContent = `更新于 ${lastUpdated}${data.first_recorded_day ? ' · 首次记录 ' + data.first_recorded_day : ' · 尚无访问记录'}`;
