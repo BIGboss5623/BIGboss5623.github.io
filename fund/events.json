@@ -1,8 +1,21 @@
 {
   "schema_version": 1,
-  "last_checked": "2026-12-17T15:20:59+08:00",
+  "last_checked": "2026-12-17T23:07:53+08:00",
   "collection_errors": [],
   "events": [
+    {
+      "id": "5d0dd0340b7b4648",
+      "title": "000826，锁定退市",
+      "published_at": "2026-12-17 19:48:42",
+      "recorded_at": "2026-12-17T23:07:53+08:00",
+      "symbols": [],
+      "source": "每日经济新闻",
+      "url": "https://finance.eastmoney.com/a/202612173958084378.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
     {
       "id": "8e95a9ef1afde37a",
       "title": "突发利空！300594，被立案调查",
@@ -989,5 +1002,5 @@
       "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
     }
   ],
-  "last_attempted": "2026-12-17T15:20:59+08:00"
+  "last_attempted": "2026-12-17T23:07:53+08:00"
 }
