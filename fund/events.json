@@ -1,8 +1,34 @@
 {
   "schema_version": 1,
-  "last_checked": "2026-12-22T23:55:00+08:00",
+  "last_checked": "2026-12-23T15:18:09+08:00",
   "collection_errors": [],
   "events": [
+    {
+      "id": "30ff3daf632a8ee6",
+      "title": "安全生产治本攻坚三年行动累计发现重大事故隐患302万项",
+      "published_at": "2026-12-23 10:33:03",
+      "recorded_at": "2026-12-23T15:18:09+08:00",
+      "symbols": [],
+      "source": "第一财经",
+      "url": "https://finance.eastmoney.com/a/202612233962158787.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
+    {
+      "id": "e57e8ac5499250a3",
+      "title": "应急管理部：安全生产治本攻坚三年行动累计发现重大事故隐患302万项",
+      "published_at": "2026-12-23 10:17:04",
+      "recorded_at": "2026-12-23T15:18:09+08:00",
+      "symbols": [],
+      "source": "界面新闻",
+      "url": "https://finance.eastmoney.com/a/202612233962138459.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
     {
       "id": "49838af48a68fef5",
       "title": "界面晚报 | CAR-T医疗服务费用纳入医保支付；浏阳“5·4”特别重大爆炸事故调查报告公布",
@@ -1067,5 +1093,5 @@
       "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
     }
   ],
-  "last_attempted": "2026-12-22T23:55:00+08:00"
+  "last_attempted": "2026-12-23T15:18:09+08:00"
 }
