@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_checked": "2026-12-23T23:49:31+08:00",
+  "last_checked": "2026-12-24T15:28:38+08:00",
   "collection_errors": [],
   "events": [
     {
@@ -11,6 +11,19 @@
       "symbols": [],
       "source": "中国新闻网",
       "url": "https://finance.eastmoney.com/a/202612233962638466.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
+    {
+      "id": "989f289d5ede9204",
+      "title": "安全生产治本攻坚三年行动以来：排查发现重大事故隐患302万项，整改率98.6%",
+      "published_at": "2026-12-23 13:14:00",
+      "recorded_at": "2026-12-24T15:28:38+08:00",
+      "symbols": [],
+      "source": "海报新闻",
+      "url": "https://finance.eastmoney.com/a/202612233962640595.html",
       "status": "自动收集·待核实",
       "category": "重大风险候选",
       "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
@@ -1106,5 +1119,5 @@
       "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
     }
   ],
-  "last_attempted": "2026-12-23T23:49:31+08:00"
+  "last_attempted": "2026-12-24T15:28:38+08:00"
 }
