@@ -1,8 +1,21 @@
 {
   "schema_version": 1,
-  "last_checked": "2026-12-28T16:14:19+08:00",
+  "last_checked": "2026-12-29T03:14:35+08:00",
   "collection_errors": [],
   "events": [
+    {
+      "id": "dbaec8f052d7d163",
+      "title": "33家A股公司退市及锁定退市",
+      "published_at": "2026-12-29 02:34:51",
+      "recorded_at": "2026-12-29T03:14:35+08:00",
+      "symbols": [],
+      "source": "经济参考报",
+      "url": "https://finance.eastmoney.com/a/202612293966092924.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
     {
       "id": "b19ce90922e83ab2",
       "title": "*ST航图股价市值触及退市指标 面临交易类强制退市风险",
@@ -167,6 +180,19 @@
       "symbols": [],
       "source": "每日经济新闻",
       "url": "https://finance.eastmoney.com/a/202612173958084378.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
+    {
+      "id": "49295e13ddaea7bd",
+      "title": "突发利空！000937，被立案调查",
+      "published_at": "2026-12-16 15:16:51",
+      "recorded_at": "2026-12-29T03:14:35+08:00",
+      "symbols": [],
+      "source": "每日经济新闻",
+      "url": "https://finance.eastmoney.com/a/202612163956832132.html",
       "status": "自动收集·待核实",
       "category": "重大风险候选",
       "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
@@ -1158,5 +1184,5 @@
       "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
     }
   ],
-  "last_attempted": "2026-12-28T16:14:19+08:00"
+  "last_attempted": "2026-12-29T03:14:35+08:00"
 }
