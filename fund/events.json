@@ -1,8 +1,34 @@
 {
   "schema_version": 1,
-  "last_checked": "2026-12-25T23:45:59+08:00",
+  "last_checked": "2026-12-28T16:14:19+08:00",
   "collection_errors": [],
   "events": [
+    {
+      "id": "b19ce90922e83ab2",
+      "title": "*ST航图股价市值触及退市指标 面临交易类强制退市风险",
+      "published_at": "2026-12-27 17:47:00",
+      "recorded_at": "2026-12-28T16:14:19+08:00",
+      "symbols": [],
+      "source": "财中社",
+      "url": "https://finance.eastmoney.com/a/202612273965247124.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
+    {
+      "id": "27110473bc966b64",
+      "title": "九阳股份跌停",
+      "published_at": "2026-12-25 09:49:34",
+      "recorded_at": "2026-12-28T16:14:19+08:00",
+      "symbols": [],
+      "source": "财闻",
+      "url": "https://finance.eastmoney.com/a/202612253964191330.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
     {
       "id": "177967fc8eb76e4d",
       "title": "600567 锁定面值退市",
@@ -1132,5 +1158,5 @@
       "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
     }
   ],
-  "last_attempted": "2026-12-25T23:45:59+08:00"
+  "last_attempted": "2026-12-28T16:14:19+08:00"
 }
