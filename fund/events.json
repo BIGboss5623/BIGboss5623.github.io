@@ -1,8 +1,21 @@
 {
   "schema_version": 1,
-  "last_checked": "2026-12-30T15:58:09+08:00",
+  "last_checked": "2026-12-31T00:37:18+08:00",
   "collection_errors": [],
   "events": [
+    {
+      "id": "077161a98ffcccd1",
+      "title": "以色列外长召回以驻阿联酋大使",
+      "published_at": "2026-12-30 21:09:54",
+      "recorded_at": "2026-12-31T00:37:18+08:00",
+      "symbols": [],
+      "source": "央视新闻",
+      "url": "https://finance.eastmoney.com/a/202612303968288891.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
     {
       "id": "0b2f07458237a2b7",
       "title": "33家A股公司退市及锁定退市 财务类退市居首 退出通道更趋多元",
@@ -1210,5 +1223,5 @@
       "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
     }
   ],
-  "last_attempted": "2026-12-30T15:58:09+08:00"
+  "last_attempted": "2026-12-31T00:37:18+08:00"
 }
