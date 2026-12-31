@@ -1,8 +1,21 @@
 {
   "schema_version": 1,
-  "last_checked": "2026-12-31T15:58:51+08:00",
+  "last_checked": "2027-01-01T00:28:01+08:00",
   "collection_errors": [],
   "events": [
+    {
+      "id": "66b1476b09d294cd",
+      "title": "奔驰、宝马，召回！",
+      "published_at": "2026-12-31 18:27:00",
+      "recorded_at": "2027-01-01T00:28:01+08:00",
+      "symbols": [],
+      "source": "券商中国",
+      "url": "https://finance.eastmoney.com/a/202612313969368949.html",
+      "status": "自动收集·待核实",
+      "category": "重大风险候选",
+      "summary": "按标题风险关键词筛选，需点击来源核实公告与后续进展。",
+      "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
+    },
     {
       "id": "077161a98ffcccd1",
       "title": "以色列外长召回以驻阿联酋大使",
@@ -1223,5 +1236,5 @@
       "market_observation": "尚未独立核验价格影响；不自动判断利空、跌停原因或买卖动作。"
     }
   ],
-  "last_attempted": "2026-12-31T15:58:51+08:00"
+  "last_attempted": "2027-01-01T00:28:01+08:00"
 }
